@@ -1,0 +1,48 @@
+{
+  "name": "sweepwise",
+  "version": "0.1.0",
+  "description": "Disk checkup for developer Macs: finds stale AI-agent worktrees, runaway logs, hidden browser storage, uninstalled-app leftovers and dev caches — and tells you what is safe to delete, and why.",
+  "keywords": [
+    "macos",
+    "disk-space",
+    "cleanup",
+    "cleaner",
+    "developer-tools",
+    "git-worktree",
+    "worktree",
+    "claude-code",
+    "cursor",
+    "codex",
+    "node_modules",
+    "xcode",
+    "docker",
+    "cli"
+  ],
+  "author": "hnumaster (https://github.com/hnumaster)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hnumaster/sweepwise.git"
+  },
+  "homepage": "https://github.com/hnumaster/sweepwise#readme",
+  "bugs": "https://github.com/hnumaster/sweepwise/issues",
+  "type": "module",
+  "bin": {
+    "sweepwise": "bin/sweepwise.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.zh-CN.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin"
+  ],
+  "license": "MIT"
+}

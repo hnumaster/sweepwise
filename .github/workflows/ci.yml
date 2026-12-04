@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Smoke test on the runner (read-only)
+        run: |
+          node bin/sweepwise.js --version
+          node bin/sweepwise.js --help > /dev/null
+          node bin/sweepwise.js scan --json --only xcode,docker,cache > /dev/null
+      - name: Package contents
+        run: npm pack --dry-run

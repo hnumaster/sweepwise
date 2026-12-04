@@ -1,0 +1,27 @@
+# 推送 v* 标签时发布到 npm，并附上 provenance（npm 页面会显示"由这个仓库的这次构建发布"）。
+# 需要先在 GitHub 仓库的 Settings → Secrets 里添加 NPM_TOKEN（npm 的 Automation token）。
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm test
+      - name: Tag must match package.json version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
